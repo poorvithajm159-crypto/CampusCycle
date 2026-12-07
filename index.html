@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCycle | Campus Exchange</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">campuscycle<span>.</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#exchange">Exchange</a>
+        <a href="#lostfound">Lost & Found</a>
+    </nav>
+
+    <a href="#exchange" class="nav-button">Share an item ↗</a>
+</header>
+
+<main>
+
+    <!-- HOME SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">A BETTER CAMPUS STARTS HERE</span>
+
+            <h1>Give things<br> a <em>second life.</em></h1>
+
+            <p>
+                Discover, exchange and reconnect with your
+                campus community. Small actions make a
+                meaningful difference.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#explore" class="primary-btn">Explore items →</a>
+                <a href="#exchange" class="secondary-btn">Share an item</a>
+            </div>
+
+            <div class="hero-note">
+                ♻ Share more. Waste less. Connect better.
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000"
+                 alt="A calm and organised study space">
+            <div class="image-label">
+                <span>01 / CAMPUS COMMUNITY</span>
+                <strong>Sharing is the new smart.</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+        <div>
+            <h2 id="itemCount">0</h2>
+            <p>Items listed</p>
+        </div>
+        <div>
+            <h2>04</h2>
+            <p>Item categories</p>
+        </div>
+        <div>
+            <h2>01</h2>
+            <p>Shared community</p>
+        </div>
+    </section>
+
+    <!-- EXPLORE SECTION -->
+    <section class="section" id="explore">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">DISCOVER SOMETHING USEFUL</span>
+                <h2>Explore what you need.</h2>
+                <p>Find useful things shared by students.</p>
+            </div>
+        </div>
+
+        <div class="search-area">
+            <input type="text" id="searchInput"
+                   placeholder="Search books, calculators, stationery...">
+
+            <select id="categoryFilter">
+                <option value="All">All categories</option>
+                <option value="Books">Books</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="category-list">
+            <button class="category-btn active" data-category="All">All items</button>
+            <button class="category-btn" data-category="Books">Books</button>
+            <button class="category-btn" data-category="Electronics">Electronics</button>
+            <button class="category-btn" data-category="Stationery">Stationery</button>
+            <button class="category-btn" data-category="Other">Other</button>
+        </div>
+
+        <div class="item-grid" id="itemGrid"></div>
+
+        <p class="empty-message" id="emptyMessage" hidden>
+            No items found. Try another search.
+        </p>
+    </section>
+
+    <!-- EXCHANGE SECTION -->
+    <section class="exchange-section" id="exchange">
+
+        <div class="exchange-info">
+            <span class="eyebrow">PASS IT FORWARD</span>
+            <h2>Have something<br><em>to share?</em></h2>
+
+            <p>
+                List your unused books, stationery or other
+                useful belongings and give them a new purpose.
+            </p>
+
+            <div class="exchange-highlight">
+                ♻ One item shared is one less item wasted.
+            </div>
+        </div>
+
+        <form id="itemForm" class="form-card">
+
+            <h3>Add a new listing</h3>
+            <p>Enter the details of your item below.</p>
+
+            <label for="itemName">Item name</label>
+            <input type="text" id="itemName"
+                   placeholder="e.g. Engineering Mathematics"
+                   maxlength="60" required>
+
+            <label for="itemCategory">Category</label>
+            <select id="itemCategory" required>
+                <option value="">Select category</option>
+                <option value="Books">Books</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="itemCondition">Item condition</label>
+            <select id="itemCondition" required>
+                <option value="">Select condition</option>
+                <option value="Like New">Like New</option>
+                <option value="Good">Good</option>
+                <option value="Used">Used</option>
+            </select>
+
+            <label for="itemDescription">Description</label>
+            <textarea id="itemDescription"
+                      placeholder="Describe your item..."
+                      maxlength="250" required></textarea>
+
+            <label for="itemOwner">Student name</label>
+            <input type="text" id="itemOwner"
+                   placeholder="Enter your name"
+                   maxlength="50" required>
+
+            <button type="submit" class="primary-btn full-btn">
+                Publish listing →
+            </button>
+
+        </form>
+    </section>
+
+    <!-- LOST AND FOUND SECTION -->
+    <section class="section lost-section" id="lostfound">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">HELP EACH OTHER</span>
+                <h2>Lost something?</h2>
+                <p>Report lost or found belongings on campus.</p>
+            </div>
+        </div>
+
+        <form id="lostForm" class="form-card lost-form">
+
+            <h3>Lost & Found Report</h3>
+
+            <label for="reportType">Report type</label>
+            <select id="reportType" required>
+                <option value="">Choose an option</option>
+                <option value="Lost">I lost an item</option>
+                <option value="Found">I found an item</option>
+            </select>
+
+            <label for="reportItem">Item name</label>
+            <input type="text" id="reportItem"
+                   placeholder="e.g. Calculator" maxlength="60" required>
+
+            <label for="reportLocation">Location</label>
+            <input type="text" id="reportLocation"
+                   placeholder="Where was it lost or found?"
+                   maxlength="100" required>
+
+            <label for="reportDescription">Additional details</label>
+            <textarea id="reportDescription"
+                      placeholder="Add identifying information..."
+                      maxlength="250"></textarea>
+
+            <label for="reportContact">Student name</label>
+            <input type="text" id="reportContact"
+                   placeholder="Enter your name" maxlength="50" required>
+
+            <button type="submit" class="primary-btn full-btn">
+                Submit report →
+            </button>
+
+        </form>
+
+        <div class="reports-area">
+            <h3>Recent reports</h3>
+            <div id="reportsList" class="reports-grid"></div>
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <span class="eyebrow">OUR PURPOSE</span>
+        <h2>Better choices.<br><em>Better campus.</em></h2>
+
+        <p>
+            CampusCycle encourages students to reuse useful
+            belongings, reduce unnecessary waste and build
+            a more connected campus community.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <a href="#home" class="logo">campuscycle<span>.</span></a>
+    <p>Share more. Waste less. Connect better.</p>
+    <p class="copyright">© 2026 CampusCycle | Mini Project</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
